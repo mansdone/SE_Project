@@ -1,30 +1,32 @@
 import streamlit as st
+import importlib
 
-# --- PAGE CONFIG ---
+# --- CONFIG ---
 st.set_page_config(page_title="SMMS", page_icon="🌐", layout="centered")
 
-# --- SESSION STATE SETUP ---
+# --- SESSION SETUP ---
+if "page" not in st.session_state:
+    st.session_state.page = "login"
 if "logged_in" not in st.session_state:
     st.session_state.logged_in = False
 if "user_email" not in st.session_state:
-    st.session_state.user_email = ""
-if "current_page" not in st.session_state:
-    st.session_state.current_page = "login"  # default
+    st.session_state.user_email = None
 
-# --- PAGE ROUTING FUNCTION ---
-def go_to(page):
-    st.session_state.current_page = page
+# --- ROUTE FUNCTION ---
+def go_to(page_name):
+    st.session_state.page = page_name
     st.rerun()
 
-# --- ROUTING LOGIC ---
-if st.session_state.logged_in:
-    go_to("dashboard")
+# --- PAGE ROUTING LOGIC ---
+def show_page():
+    if st.session_state.page == "register":
+        importlib.import_module("_pages.1_📝_User_Registration").show(go_to)
+    elif st.session_state.page == "forgot":
+        importlib.import_module("_pages.3_🔁_Forgot_Password").show(go_to)
+    elif st.session_state.page == "dashboard":
+        importlib.import_module("_pages.4_📊_Dashboard").show(go_to)
+    else:
+        importlib.import_module("_pages.2_🔐_User_Login").show(go_to)
 
-if st.session_state.current_page == "login":
-    st.switch_page("pages/2_🔐_User_Login.py")
-elif st.session_state.current_page == "register":
-    st.switch_page("pages/1_📝_User_Registration.py")
-elif st.session_state.current_page == "forgot":
-    st.switch_page("pages/3_🔁_Forgot_Password.py")
-elif st.session_state.current_page == "dashboard":
-    st.switch_page("pages/4_📊_Dashboard.py")
+# --- RENDER ---
+show_page()
