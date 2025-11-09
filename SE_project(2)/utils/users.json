@@ -1,5 +1,22 @@
 {
     "jawwaadsheriff@gmail.com": {
         "password": "12345678"
+    },
+    "manitvurs2005@gmail.com": {
+        "password": "12345678901234567890",
+        "social_accounts": [
+            {
+                "platform": "Twitter",
+                "username": "water1",
+                "connected_date": "2025-11-10 00:27:40",
+                "is_active": true
+            },
+            {
+                "platform": "LinkedIn",
+                "username": "water7",
+                "connected_date": "2025-11-10 00:28:42",
+                "is_active": true
+            }
+        ]
     }
 }

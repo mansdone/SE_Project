@@ -25,6 +25,12 @@ def show_page():
         importlib.import_module("_pages.3_🔁_Forgot_Password").show(go_to)
     elif st.session_state.page == "dashboard":
         importlib.import_module("_pages.4_📊_Dashboard").show(go_to)
+    elif st.session_state.page == "connect":
+        importlib.import_module("_pages.5_🔗_Connect_Social").show(go_to)
+    elif st.session_state.page == "disconnect":
+        importlib.import_module("_pages.6_❌_Disconnect_Social").show(go_to)
+    elif st.session_state.page == "view":
+        importlib.import_module("_pages.7_👥_View_Social").show(go_to)
     else:
         importlib.import_module("_pages.2_🔐_User_Login").show(go_to)
 
